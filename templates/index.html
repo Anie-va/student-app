@@ -1,0 +1,13 @@
+<!doctype html><meta name="viewport" content="width=device-width, initial-scale=1"><title>Student Grade Predictor</title><style>body{font-family:sans-serif;max-width:480px;margin:30px auto;padding:0 16px}label{display:block;margin-top:12px}input,select,button{width:100%;padding:8px;box-sizing:border-box}button{margin-top:18px;background:#0a4ea3;color:#fff;border:0}.err{color:#b00020}</style><h1>Student Grade Predictor</h1>
+{% if errors %}<ul class="err">{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+<form method="post" action="/predict">
+{% for name, spec in fields.items() %}
+<label for="{{ name }}">{{ spec[0] }}</label>
+{% if spec|length == 2 %}
+<select id="{{ name }}" name="{{ name }}" required><option value="">Select</option>
+{% for v, text in spec[1].items() %}<option value="{{ v }}" {% if form.get(name) == v %}selected{% endif %}>{{ text }}</option>{% endfor %}</select>
+{% else %}
+<input id="{{ name }}" name="{{ name }}" type="number" min="{{ spec[1] }}" max="{{ spec[2] }}" value="{{ form.get(name, '') }}" required>
+{% endif %}
+{% endfor %}
+<button>Predict</button></form>
